@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HUINEX SHOP – Your World. Your Shopping Destination.</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              purple: '#352078',
+              blue: '#2878F0',
+              navy: '#14213D',
+              soft: '#F5F7FC',
+              lavender: '#EEE9FF',
+              lightBlue: '#EAF2FF',
+              green: '#16A36A',
+              orange: '#FF8A35',
+              red: '#E34D59'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif']
+          },
+          screens: {
+            'xs': '375px'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F5F7FC;
+      color: #14213D;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #F5F7FC;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    .bg-gradient-hero {
+      background: linear-gradient(135deg, #14213D 0%, #352078 60%, #2878F0 100%);
+    }
+    .bg-gradient-promo {
+      background: linear-gradient(90deg, #352078 0%, #2878F0 100%);
+    }
+    .badge-sale {
+      background: linear-gradient(135deg, #FF8A35 0%, #E34D59 100%);
+    }
+    /* Dynamic Toast Animation */
+    @keyframes slideIn {
+      from { transform: translateY(100%) scale(0.9); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    .toast-animate {
+      animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-brand-soft min-h-screen flex flex-col antialiased selection:bg-brand-purple selection:text-white">
+
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="bg-brand-navy text-white text-[11px] sm:text-xs py-2 px-3 sm:px-4 border-b border-white/10 relative z-50">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-1.5 sm:gap-2 text-center sm:text-left">
+      <div class="flex items-center space-x-2 sm:space-x-4">
+        <span class="inline-flex items-center gap-1 bg-brand-orange/20 text-brand-orange px-2 py-0.5 rounded text-[10px] sm:text-[11px] font-bold uppercase tracking-wider whitespace-nowrap">
+          <i data-lucide="sparkles" class="w-3 h-3"></i> Flash Campaign
+        </span>
+        <span class="truncate max-w-[280px] xs:max-w-[340px] sm:max-w-none">Free Global Express Shipping over $99! Code: <strong class="text-brand-orange">HUINEX2026</strong></span>
+      </div>
+      <div class="hidden sm:flex items-center space-x-6 text-xs">
+        <div class="flex items-center space-x-1 cursor-pointer hover:text-brand-lightBlue transition" onclick="switchView('info-page')">
+          <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
+          <span>Help Center</span>
+        </div>
+        <div class="flex items-center space-x-3 border-l border-white/20 pl-4">
+          <select class="bg-transparent border-none text-xs focus:outline-none cursor-pointer text-white/90">
+            <option class="text-brand-navy" value="USD">$ USD</option>
+            <option class="text-brand-navy" value="EUR">€ EUR</option>
+            <option class="text-brand-navy" value="GBP">£ GBP</option>
+          </select>
+          <select class="bg-transparent border-none text-xs focus:outline-none cursor-pointer text-white/90">
+            <option class="text-brand-navy" value="EN">English</option>
+            <option class="text-brand-navy" value="ES">Español</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK ACCESS DEMO NAV BAR -->
+  <div class="bg-brand-purple text-white py-1.5 px-3 sm:px-4 text-xs shadow-inner z-40">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center space-x-1.5 sm:space-x-2 font-medium overflow-x-auto custom-scrollbar py-0.5 max-w-full">
+        <span class="text-white/70 whitespace-nowrap text-[10px] uppercase font-bold tracking-wider">Demo Navigation:</span>
+        <button onclick="switchView('home')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 transition flex items-center gap-1 text-[11px] whitespace-nowrap">
+          <i data-lucide="store" class="w-3 h-3"></i> Marketplace
+        </button>
+        <button onclick="switchView('shop')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 transition flex items-center gap-1 text-[11px] whitespace-nowrap">
+          <i data-lucide="grid" class="w-3 h-3"></i> Catalog
+        </button>
+        <button onclick="switchView('customer-account')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 transition flex items-center gap-1 text-[11px] whitespace-nowrap">
+          <i data-lucide="user" class="w-3 h-3"></i> Customer Portal
+        </button>
+        <button onclick="switchView('seller-dashboard')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 transition flex items-center gap-1 text-[11px] whitespace-nowrap">
+          <i data-lucide="briefcase" class="w-3 h-3"></i> Seller Merchant
+        </button>
+        <button onclick="switchView('admin-dashboard')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 transition flex items-center gap-1 text-[11px] whitespace-nowrap">
+          <i data-lucide="shield-check" class="w-3 h-3"></i> Admin Panel
+        </button>
+        <button onclick="switchView('info-page')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 transition flex items-center gap-1 text-[11px] whitespace-nowrap">
+          <i data-lucide="file-text" class="w-3 h-3"></i> Terms & Policies
+        </button>
+      </div>
+      <div class="hidden lg:flex items-center space-x-2 text-white/80 whitespace-nowrap text-[11px]">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>HUINEX v2.4 Active</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN HEADER -->
+  <header class="bg-white sticky top-0 z-40 shadow-sm border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3.5 flex items-center justify-between gap-2 sm:gap-4">
+      
+      <!-- MOBILE MENU & BRAND LOGO -->
+      <div class="flex items-center space-x-2 sm:space-x-4">
+        <button onclick="toggleMobileNav()" class="lg:hidden p-2 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none transition active:scale-95" aria-label="Toggle Menu">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+        <a href="javascript:void(0)" onclick="switchView('home')" class="flex items-center gap-2 group">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-promo flex items-center justify-center text-white font-black text-xl shadow-md group-hover:scale-105 transition-transform">
+            H
+          </div>
+          <div>
+            <span class="text-lg sm:text-2xl font-black tracking-tight text-brand-navy flex items-center leading-none">
+              HUINEX <span class="text-brand-blue ml-1">SHOP</span>
+            </span>
+            <span class="hidden sm:block text-[9px] font-bold text-slate-400 tracking-widest uppercase mt-0.5">International Marketplace</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- DESKTOP SEARCH BAR -->
+      <div class="flex-1 max-w-2xl hidden md:block">
+        <div class="relative flex items-center">
+          <div class="absolute left-3.5 text-slate-400">
+            <i data-lucide="search" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          </div>
+          <input type="text" id="searchInput" oninput="handleSearch(this.value)" placeholder="Search 500,000+ items, electronics, fashion & brands..." class="w-full pl-10 pr-24 py-2.5 bg-slate-100 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:bg-white focus:ring-2 focus:ring-brand-purple/20 focus:border-brand-purple transition">
+          <button onclick="switchView('shop')" class="absolute right-1 px-4 py-1.5 bg-brand-purple hover:bg-brand-purple/90 text-white rounded-lg text-xs font-bold shadow-sm transition">
+            Search
+          </button>
+        </div>
+      </div>
+
+      <!-- USER QUICK ACTIONS -->
+      <div class="flex items-center space-x-1 sm:space-x-4">
+        <!-- Location (Desktop) -->
+        <div class="hidden lg:flex items-center space-x-2 text-xs text-slate-600 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200">
+          <i data-lucide="map-pin" class="w-4 h-4 text-brand-blue flex-shrink-0"></i>
+          <div>
+            <div class="text-[9px] text-slate-400 uppercase font-bold tracking-wider">Deliver to</div>
+            <div class="font-bold text-brand-navy truncate max-w-[100px]">New York 10001</div>
+          </div>
+        </div>
+
+        <!-- Account -->
+        <button onclick="switchView('customer-account')" class="flex items-center space-x-2 text-slate-700 hover:text-brand-purple transition p-1.5 rounded-xl hover:bg-slate-50">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-700">
+            <i data-lucide="user" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          </div>
+          <div class="hidden sm:block text-left text-xs">
+            <div class="text-slate-400 text-[10px] font-semibold">Hello, Sign In</div>
+            <div class="font-bold text-slate-800 -mt-0.5">My Account</div>
+          </div>
+        </button>
+
+        <!-- Wishlist -->
+        <button onclick="switchView('customer-account'); showTab('wishlist')" class="relative p-2 text-slate-700 hover:text-brand-purple transition rounded-xl hover:bg-slate-50" title="Wishlist">
+          <i data-lucide="heart" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+          <span id="wishlist-count" class="absolute top-1 right-1 bg-brand-orange text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center shadow-sm">3</span>
+        </button>
+
+        <!-- Cart Button -->
+        <button onclick="toggleCartDrawer()" class="relative p-2 text-slate-700 hover:text-brand-purple transition flex items-center gap-2 rounded-xl hover:bg-slate-50">
+          <div class="relative">
+            <i data-lucide="shopping-bag" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+            <span id="cart-badge" class="absolute -top-1 -right-1 bg-brand-purple text-white text-[10px] font-bold w-4 h-4 sm:w-5 sm:h-5 rounded-full flex items-center justify-center shadow">0</span>
+          </div>
+          <div class="hidden xl:block text-left text-xs">
+            <div class="text-slate-400 text-[10px] font-semibold">Total Bag</div>
+            <div id="cart-header-subtotal" class="font-black text-brand-purple -mt-0.5">$0.00</div>
+          </div>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- MOBILE SEARCH BAR INPUT -->
+    <div class="md:hidden px-3 pb-2.5">
+      <div class="relative flex items-center">
+        <div class="absolute left-3 text-slate-400">
+          <i data-lucide="search" class="w-4 h-4"></i>
+        </div>
+        <input type="text" oninput="handleSearch(this.value)" placeholder="Search catalog..." class="w-full pl-9 pr-16 py-2 bg-slate-100 border border-slate-200 rounded-xl text-xs focus:outline-none focus:bg-white focus:ring-2 focus:ring-brand-purple/20">
+        <button onclick="switchView('shop')" class="absolute right-1 px-3 py-1 bg-brand-purple text-white rounded-lg text-[11px] font-bold">
+          Search
+        </button>
+      </div>
+    </div>
+
+    <!-- CATEGORY NAVIGATION STRIP -->
+    <div class="bg-white border-t border-slate-100 px-3 sm:px-4 py-2">
+      <div class="max-w-7xl mx-auto flex items-center justify-between text-xs font-semibold text-slate-700">
+        <div class="flex items-center space-x-3 sm:space-x-5 overflow-x-auto custom-scrollbar py-1 w-full lg:w-auto">
+          <button onclick="switchView('shop')" class="flex items-center gap-1.5 text-brand-purple font-bold bg-brand-lavender/60 hover:bg-brand-lavender px-3 py-1.5 rounded-xl whitespace-nowrap text-xs transition">
+            <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> All Categories
+          </button>
+          <a href="javascript:void(0)" onclick="filterCategory('Electronics')" class="hover:text-brand-blue whitespace-nowrap transition">Electronics</a>
+          <a href="javascript:void(0)" onclick="filterCategory('Fashion')" class="hover:text-brand-blue whitespace-nowrap transition">Fashion & Apparel</a>
+          <a href="javascript:void(0)" onclick="filterCategory('Home')" class="hover:text-brand-blue whitespace-nowrap transition">Home & Living</a>
+          <a href="javascript:void(0)" onclick="filterCategory('Beauty')" class="hover:text-brand-blue whitespace-nowrap transition">Beauty & Care</a>
+          <a href="javascript:void(0)" onclick="filterCategory('Sports')" class="hover:text-brand-blue whitespace-nowrap transition">Sports & Fitness</a>
+          <a href="javascript:void(0)" onclick="filterCategory('Watches')" class="hover:text-brand-blue whitespace-nowrap transition">Luxury Watches</a>
+          <span class="text-slate-200">|</span>
+          <a href="javascript:void(0)" onclick="switchView('shop')" class="text-brand-orange hover:underline whitespace-nowrap font-bold flex items-center gap-1">
+            <i data-lucide="zap" class="w-3.5 h-3.5"></i> Today's Deals
+          </a>
+        </div>
+        <div class="hidden lg:flex items-center space-x-4 text-slate-500 font-normal text-[11px] whitespace-nowrap">
+          <span class="flex items-center gap-1"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-brand-green"></i> 100% Protection</span>
+          <span class="flex items-center gap-1"><i data-lucide="truck" class="w-3.5 h-3.5 text-brand-blue"></i> Global Dispatch</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE NAVIGATION DRAWER -->
+  <div id="mobileNavDrawer" class="fixed inset-0 z-50 overflow-hidden hidden">
+    <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity" onclick="toggleMobileNav()"></div>
+    <div class="fixed inset-y-0 left-0 max-w-full flex">
+      <div class="w-screen max-w-xs bg-white shadow-2xl flex flex-col">
+        <div class="p-4 bg-brand-navy text-white flex items-center justify-between">
+          <div class="flex items-center space-x-2">
+            <div class="w-8 h-8 rounded-xl bg-gradient-promo flex items-center justify-center text-white font-black text-sm">H</div>
+            <span class="font-black text-base">HUINEX SHOP</span>
+          </div>
+          <button onclick="toggleMobileNav()" class="p-1 rounded-lg text-slate-300 hover:text-white">
+            <i data-lucide="x" class="w-6 h-6"></i>
+          </button>
+        </div>
+        
+        <div class="flex-1 overflow-y-auto p-4 space-y-6 custom-scrollbar text-xs font-semibold text-slate-700">
+          <div class="space-y-1">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Main Menu</div>
+            <button onclick="toggleMobileNav(); switchView('home')" class="w-full text-left py-2.5 px-3 rounded-xl hover:bg-slate-100 flex items-center gap-2.5">
+              <i data-lucide="home" class="w-4 h-4 text-brand-purple"></i> Home Marketplace
+            </button>
+            <button onclick="toggleMobileNav(); switchView('shop')" class="w-full text-left py-2.5 px-3 rounded-xl hover:bg-slate-100 flex items-center gap-2.5">
+              <i data-lucide="grid" class="w-4 h-4 text-brand-blue"></i> Shop All Catalog
+            </button>
+            <button onclick="toggleMobileNav(); switchView('customer-account')" class="w-full text-left py-2.5 px-3 rounded-xl hover:bg-slate-100 flex items-center gap-2.5">
+              <i data-lucide="user" class="w-4 h-4 text-brand-navy"></i> Customer Dashboard
+            </button>
+            <button onclick="toggleMobileNav(); switchView('seller-dashboard')" class="w-full text-left py-2.5 px-3 rounded-xl hover:bg-slate-100 flex items-center gap-2.5">
+              <i data-lucide="briefcase" class="w-4 h-4 text-brand-orange"></i> Seller Portal
+            </button>
+            <button onclick="toggleMobileNav(); switchView('admin-dashboard')" class="w-full text-left py-2.5 px-3 rounded-xl hover:bg-slate-100 flex items-center gap-2.5">
+              <i data-lucide="shield-check" class="w-4 h-4 text-brand-green"></i> Admin Control Panel
+            </button>
+          </div>
+
+          <div class="border-t border-slate-100 pt-4 space-y-1">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Popular Categories</div>
+            <button onclick="toggleMobileNav(); filterCategory('Electronics')" class="w-full text-left py-2 px-3 rounded-lg hover:bg-slate-50">Electronics</button>
+            <button onclick="toggleMobileNav(); filterCategory('Fashion')" class="w-full text-left py-2 px-3 rounded-lg hover:bg-slate-50">Fashion & Apparel</button>
+            <button onclick="toggleMobileNav(); filterCategory('Home')" class="w-full text-left py-2 px-3 rounded-lg hover:bg-slate-50">Home & Kitchen</button>
+            <button onclick="toggleMobileNav(); filterCategory('Beauty')" class="w-full text-left py-2 px-3 rounded-lg hover:bg-slate-50">Beauty & Personal Care</button>
+            <button onclick="toggleMobileNav(); filterCategory('Sports')" class="w-full text-left py-2 px-3 rounded-lg hover:bg-slate-50">Sports & Fitness</button>
+            <button onclick="toggleMobileNav(); filterCategory('Watches')" class="w-full text-left py-2 px-3 rounded-lg hover:bg-slate-50">Luxury Watches</button>
+          </div>
+        </div>
+
+        <div class="p-4 bg-slate-50 border-t border-slate-100 text-center text-xs text-slate-500">
+          "Your World. Your Shopping Destination."
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DYNAMIC VIEWPORT SPA CONTAINER -->
+  <main id="app-viewport" class="flex-grow">
+    <!-- Populated Dynamically via Javascript Router -->
+  </main>
+
+  <!-- MINI CART DRAWER -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 overflow-hidden hidden">
+    <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity" onclick="toggleCartDrawer()"></div>
+    <div class="fixed inset-y-0 right-0 max-w-full flex pl-6 sm:pl-10">
+      <div class="w-screen max-w-md bg-white shadow-2xl flex flex-col">
+        <!-- Drawer Header -->
+        <div class="p-4 bg-brand-navy text-white flex items-center justify-between">
+          <div class="flex items-center space-x-2">
+            <i data-lucide="shopping-bag" class="w-5 h-5 text-brand-orange"></i>
+            <h2 class="font-bold text-base">Your Shopping Bag</h2>
+            <span id="drawer-item-count" class="bg-white/20 text-xs px-2.5 py-0.5 rounded-full font-bold">0 items</span>
+          </div>
+          <button onclick="toggleCartDrawer()" class="p-1 rounded-lg text-slate-300 hover:text-white">
+            <i data-lucide="x" class="w-6 h-6"></i>
+          </button>
+        </div>
+
+        <!-- Items Container -->
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- Promo Code & Totals Footer -->
+        <div class="p-4 border-t border-slate-100 bg-slate-50 space-y-3">
+          <div class="flex gap-2">
+            <input type="text" id="couponInput" placeholder="Coupon Code (Try HUINEX2026)" class="flex-1 px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none uppercase">
+            <button onclick="applyCoupon()" class="px-3 py-2 bg-slate-800 text-white rounded-xl text-xs font-bold hover:bg-brand-navy transition">Apply</button>
+          </div>
+
+          <div class="space-y-1.5 text-xs text-slate-600">
+            <div class="flex justify-between">
+              <span>Subtotal:</span>
+              <span id="drawer-subtotal" class="font-bold text-slate-900">$0.00</span>
+            </div>
+            <div id="discount-row" class="flex justify-between text-brand-green hidden font-bold">
+              <span>Discount (20% Off):</span>
+              <span id="drawer-discount">-$0.00</span>
+            </div>
+            <div class="flex justify-between">
+              <span>Estimated Shipping:</span>
+              <span class="text-brand-green font-bold">FREE</span>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-slate-200 flex justify-between text-base font-black text-brand-navy">
+            <span>Total Payable:</span>
+            <span id="drawer-total">$0.00</span>
+          </div>
+
+          <button onclick="toggleCartDrawer(); switchView('checkout')" class="w-full py-3.5 bg-gradient-promo text-white font-bold rounded-xl shadow-lg hover:opacity-95 transition flex items-center justify-center gap-2 text-xs sm:text-sm">
+            Proceed to Checkout <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK VIEW PRODUCT MODAL -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-4">
+    <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onclick="closeProductModal()"></div>
+    <div class="relative bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl z-10 p-5 sm:p-8 custom-scrollbar">
+      <button onclick="closeProductModal()" class="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100">
+        <i data-lucide="x" class="w-6 h-6"></i>
+      </button>
+      <div id="modalProductContent">
+        <!-- Dynamically injected -->
+      </div>
+    </div>
+  </div>
+
+  <!-- SELLER ADD PRODUCT MODAL -->
+  <div id="sellerModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-4">
+    <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onclick="closeSellerModal()"></div>
+    <div class="relative bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl z-10 p-6">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-base font-bold text-brand-navy">Add New Product Listing</h3>
+        <button onclick="closeSellerModal()" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form onsubmit="handleNewProductSubmit(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="font-bold text-slate-700">Product Title</label>
+          <input type="text" id="newProdTitle" required placeholder="e.g. Smart Noise Cancelling Earbuds" class="w-full mt-1 p-2.5 bg-slate-50 border border-slate-200 rounded-xl">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="font-bold text-slate-700">Category</label>
+            <select id="newProdCategory" class="w-full mt-1 p-2.5 bg-slate-50 border border-slate-200 rounded-xl">
+              <option value="Electronics">Electronics</option>
+              <option value="Fashion">Fashion</option>
+              <option value="Home">Home</option>
+              <option value="Beauty">Beauty</option>
+              <option value="Sports">Sports</option>
+            </select>
+          </div>
+          <div>
+            <label class="font-bold text-slate-700">Price ($)</label>
+            <input type="number" step="0.01" id="newProdPrice" required placeholder="89.99" class="w-full mt-1 p-2.5 bg-slate-50 border border-slate-200 rounded-xl">
+          </div>
+        </div>
+        <div>
+          <label class="font-bold text-slate-700">Image URL</label>
+          <input type="url" id="newProdImage" placeholder="https://images.unsplash.com/..." class="w-full mt-1 p-2.5 bg-slate-50 border border-slate-200 rounded-xl">
+        </div>
+        <button type="submit" class="w-full py-3 bg-brand-purple text-white font-bold rounded-xl hover:bg-brand-blue transition">
+          Publish Product
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full px-4 pointer-events-none"></div>
+
+  <!-- FOOTER -->
+  <footer class="bg-brand-navy text-white pt-12 pb-6 border-t border-white/10 mt-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 pb-10 border-b border-white/10">
+        
+        <!-- Brand Summary -->
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex items-center gap-2">
+            <div class="w-9 h-9 rounded-xl bg-gradient-promo flex items-center justify-center text-white font-black text-xl">H</div>
+            <span class="text-2xl font-black tracking-tight text-white">HUINEX <span class="text-brand-blue">SHOP</span></span>
+          </div>
+          <p class="text-slate-400 text-xs leading-relaxed max-w-sm">
+            HUINEX SHOP is an international multi-vendor e-commerce marketplace offering premium products from verified global sellers. Enjoy fast global shipping, secure 256-bit payment encryption, and 24/7 buyer protection.
+          </p>
+          <div class="flex space-x-3 text-slate-400 pt-2">
+            <a href="javascript:void(0)" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-purple hover:text-white transition"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+            <a href="javascript:void(0)" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-purple hover:text-white transition"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+            <a href="javascript:void(0)" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-purple hover:text-white transition"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+          </div>
+        </div>
+
+        <!-- Links Grid -->
+        <div>
+          <h4 class="text-xs font-bold text-white uppercase tracking-wider mb-3">Categories</h4>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><a href="javascript:void(0)" onclick="filterCategory('Electronics')" class="hover:text-white">Consumer Electronics</a></li>
+            <li><a href="javascript:void(0)" onclick="filterCategory('Fashion')" class="hover:text-white">Fashion & Clothing</a></li>
+            <li><a href="javascript:void(0)" onclick="filterCategory('Home')" class="hover:text-white">Home & Kitchen</a></li>
+            <li><a href="javascript:void(0)" onclick="filterCategory('Beauty')" class="hover:text-white">Beauty & Personal Care</a></li>
+            <li><a href="javascript:void(0)" onclick="filterCategory('Sports')" class="hover:text-white">Sports & Outdoor</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold text-white uppercase tracking-wider mb-3">Customer Support</h4>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><a href="javascript:void(0)" onclick="switchView('info-page')" class="hover:text-white">Help Center & FAQ</a></li>
+            <li><a href="javascript:void(0)" onclick="switchView('customer-account')" class="hover:text-white">Track Order Status</a></li>
+            <li><a href="javascript:void(0)" onclick="switchView('info-page')" class="hover:text-white">Return & Refund Policy</a></li>
+            <li><a href="javascript:void(0)" onclick="switchView('info-page')" class="hover:text-white">Shipping Information</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold text-white uppercase tracking-wider mb-3">Merchant & Admin</h4>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><a href="javascript:void(0)" onclick="switchView('seller-dashboard')" class="text-brand-orange font-bold hover:underline">Become a Seller</a></li>
+            <li><a href="javascript:void(0)" onclick="switchView('seller-dashboard')" class="hover:text-white">Seller Merchant Hub</a></li>
+            <li><a href="javascript:void(0)" onclick="switchView('admin-dashboard')" class="hover:text-white">Admin Portal Panel</a></li>
+            <li><a href="javascript:void(0)" onclick="switchView('info-page')" class="hover:text-white">Affiliate Partner Program</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-6 flex flex-col md:flex-row items-center justify-between text-xs text-slate-500 gap-3">
+        <div>
+          &copy; 2026 HUINEX SHOP Inc. All rights reserved. "Your World. Your Shopping Destination."
+        </div>
+        <div class="flex items-center space-x-3">
+          <span class="bg-white/10 px-2.5 py-1 rounded text-[10px] font-mono text-slate-300">SSL Encrypted</span>
+          <span class="bg-white/10 px-2.5 py-1 rounded text-[10px] font-mono text-slate-300">Visa / MasterCard / PayPal</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT APPLICATION CORE -->
+  <script>
+    // PRODUCT DATA REPOSITORY
+    let productsData = [
+      {
+        id: 'hnx-101',
+        title: 'HUINEX Pro ANC Wireless Headphones with Spatial Audio',
+        category: 'Electronics',
+        price: 149.99,
+        originalPrice: 229.99,
+        rating: 4.9,
+        reviews: 1240,
+        badge: 'Top Seller',
+        seller: 'AudioTech Global Official',
+        image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600',
+        description: 'Industry-leading Active Noise Cancellation with up to 40 hours battery life. Features Ultra-HD spatial audio clarity, dual microphones, and quick USB-C charging.'
+      },
+      {
+        id: 'hnx-102',
+        title: 'Aura Luxury Chronograph Mechanical Steel Watch',
+        category: 'Watches',
+        price: 289.00,
+        originalPrice: 450.00,
+        rating: 4.8,
+        reviews: 890,
+        badge: 'Hot Deal',
+        seller: 'Aura Watchmakers',
+        image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600',
+        description: 'Precision mechanical automatic watch featuring scratch-resistant sapphire glass, 100m water resistance, and an authentic stainless steel mesh bracelet.'
+      },
+      {
+        id: 'hnx-103',
+        title: 'Smart Fitness Tracker Watch with Blood Oxygen & Heart Rate',
+        category: 'Electronics',
+        price: 59.99,
+        originalPrice: 99.99,
+        rating: 4.7,
+        reviews: 2150,
+        badge: '35% OFF',
+        seller: 'FitTech Store',
+        image: 'https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=600',
+        description: 'Comprehensive health monitoring smartwatch with built-in GPS, multi-sport tracking modes, sleep analysis, and 14-day standby battery.'
+      },
+      {
+        id: 'hnx-104',
+        title: 'Designer Minimalist Leather Tote Shoulder Bag',
+        category: 'Fashion',
+        price: 89.50,
+        originalPrice: 140.00,
+        rating: 4.9,
+        reviews: 630,
+        badge: 'Trending',
+        seller: 'Vogue Essentials',
+        image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600',
+        description: 'Handcrafted premium faux leather tote bag with reinforced stitching, spacious interior compartment, and magnetic closure for daily convenience.'
+      },
+      {
+        id: 'hnx-105',
+        title: 'Ultra-Quiet Smart Air Purifier for Home & Office',
+        category: 'Home',
+        price: 119.00,
+        originalPrice: 189.00,
+        rating: 4.6,
+        reviews: 420,
+        badge: 'Eco Choice',
+        seller: 'PureAir Solutions',
+        image: 'https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=600',
+        description: 'True HEPA air filter removing 99.97% of airborne dust, pollen, and allergens. Ultra-quiet sleep mode operates at under 22dB.'
+      },
+      {
+        id: 'hnx-106',
+        title: 'Organic Vitamin C Serum & Hydrating Facial Cream Kit',
+        category: 'Beauty',
+        price: 34.99,
+        originalPrice: 55.00,
+        rating: 4.9,
+        reviews: 3100,
+        badge: 'Best Beauty',
+        seller: 'GlowBotanica',
+        image: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600',
+        description: 'Dermatologist approved botanical formula infused with Hyaluronic Acid and Vitamin C for radiant skin elasticity and anti-aging repair.'
+      },
+      {
+        id: 'hnx-107',
+        title: 'Pro Ergonomic High-Rebound Running Shoes',
+        category: 'Sports',
+        price: 79.99,
+        originalPrice: 120.00,
+        rating: 4.8,
+        reviews: 950,
+        badge: 'New Arrival',
+        seller: 'Stride Athletics',
+        image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600',
+        description: 'Lightweight breathable mesh athletic shoes engineered with shock-absorbing foam soles for maximum comfort during long distance runs.'
+      },
+      {
+        id: 'hnx-108',
+        title: 'Smart Barista Espresso & Cappuccino Coffee Machine',
+        category: 'Home',
+        price: 199.99,
+        originalPrice: 299.99,
+        rating: 4.9,
+        reviews: 1430,
+        badge: 'Featured',
+        seller: 'BrewMaster Kitchen',
+        image: 'https://images.unsplash.com/photo-1517668808822-9ebe02f2a698?w=600',
+        description: '15-bar Italian pressure pump espresso maker with integrated milk frother wand for smooth lattes, cappuccinos, and rich espresso.'
+      }
+    ];
+
+    // CENTRAL APPLICATION STATE
+    let state = {
+      currentView: 'home',
+      activeCategory: 'All',
+      searchQuery: '',
+      cart: [],
+      wishlist: ['hnx-101', 'hnx-103'],
+      hasDiscount: false,
+      discountPercent: 0,
+      activeCustomerTab: 'orders'
+    };
+
+    // SPA ROUTER SWITCHER
+    function switchView(viewName, param = null) {
+      state.currentView = viewName;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const viewport = document.getElementById('app-viewport');
+      
+      switch (viewName) {
+        case 'home':
+          viewport.innerHTML = renderHomepage();
+          break;
+        case 'shop':
+          viewport.innerHTML = renderShopPage();
+          break;
+        case 'product-detail':
+          viewport.innerHTML = renderProductDetailPage(param);
+          break;
+        case 'checkout':
+          viewport.innerHTML = renderCheckoutPage();
+          break;
+        case 'customer-account':
+          viewport.innerHTML = renderCustomerAccountPage();
+          break;
+        case 'seller-dashboard':
+          viewport.innerHTML = renderSellerDashboard();
+          break;
+        case 'admin-dashboard':
+          viewport.innerHTML = renderAdminDashboard();
+          break;
+        case 'info-page':
+          viewport.innerHTML = renderInfoPage();
+          break;
+        default:
+          viewport.innerHTML = renderHomepage();
+      }
+      
+      lucide.createIcons();
+    }
+
+    // TOAST NOTIFICATIONS SYSTEM
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      
+      let bg = 'bg-brand-green';
+      let icon = 'check-circle';
+      if (type === 'orange') { bg = 'bg-brand-orange'; icon = 'sparkles'; }
+      if (type === 'error') { bg = 'bg-brand-red'; icon = 'alert-circle'; }
+
+      toast.className = `${bg} text-white p-3.5 rounded-xl shadow-xl flex items-center space-x-2 text-xs font-bold pointer-events-auto toast-animate`;
+      toast.innerHTML = `<i data-lucide="${icon}" class="w-4 h-4 flex-shrink-0"></i> <span>${message}</span>`;
+      
+      container.appendChild(toast);
+      lucide.createIcons();
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(20px)';
+        toast.style.transition = 'all 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    // RENDER HOMEPAGE
+    function renderHomepage() {
+      return `
+        <!-- HERO BANNER -->
+        <section class="max-w-7xl mx-auto px-3 sm:px-4 pt-4 sm:pt-6">
+          <div class="relative rounded-2xl sm:rounded-3xl bg-gradient-hero text-white overflow-hidden shadow-2xl p-6 sm:p-10 md:p-14 flex flex-col md:flex-row items-center justify-between">
+            <div class="z-10 max-w-xl space-y-4 sm:space-y-6 text-center md:text-left">
+              <span class="inline-flex items-center gap-2 bg-white/10 text-brand-orange px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-wider backdrop-blur-md border border-white/10">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Global Shopping Festival 2026
+              </span>
+              <h1 class="text-2xl sm:text-4xl md:text-5xl font-black leading-tight tracking-tight">
+                Discover More. <br><span class="text-brand-blue">Shop Smarter.</span>
+              </h1>
+              <p class="text-slate-300 text-xs sm:text-sm md:text-base leading-relaxed">
+                Explore thousands of verified products from global sellers. Instant flash deals, free express shipping, and 100% buyer protection guaranteed.
+              </p>
+              <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-2">
+                <button onclick="switchView('shop')" class="px-6 py-3.5 bg-brand-orange hover:bg-brand-orange/90 text-white text-xs sm:text-sm font-bold rounded-xl shadow-lg hover:shadow-xl transition flex items-center gap-2">
+                  Shop Marketplace <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+                <button onclick="switchView('shop')" class="px-6 py-3.5 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold rounded-xl backdrop-blur-md border border-white/20 transition">
+                  Browse Deals
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-6 md:mt-0 relative flex justify-center">
+              <div class="w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 rounded-2xl overflow-hidden shadow-2xl border-4 border-white/20 transform rotate-2 hover:rotate-0 transition duration-500">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600" class="w-full h-full object-cover" alt="Hero Product">
+              </div>
+              <div class="absolute -bottom-3 -left-3 sm:-bottom-4 sm:-left-4 bg-white text-brand-navy p-3 rounded-xl shadow-xl flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-brand-green/20 text-brand-green flex items-center justify-center font-bold">
+                  <i data-lucide="shield-check" class="w-5 h-5"></i>
+                </div>
+                <div class="text-left">
+                  <div class="text-xs font-bold">Verified Marketplace</div>
+                  <div class="text-[10px] text-slate-500">Official Brand Guarantee</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FLASH DEALS SECTION -->
+        <section class="max-w-7xl mx-auto px-3 sm:px-4 pt-8 sm:pt-12">
+          <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-100">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 sm:pb-6 border-b border-slate-100 gap-3">
+              <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-brand-orange/10 text-brand-orange flex items-center justify-center font-bold">
+                  <i data-lucide="zap" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <h2 class="text-lg sm:text-xl font-black text-brand-navy">Today's Flash Deals</h2>
+                  <p class="text-[11px] sm:text-xs text-slate-500">Extra discounts on limited quantity items</p>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-center space-x-2 bg-brand-navy text-white px-4 py-2 rounded-xl text-xs font-mono shadow-inner w-fit">
+                <i data-lucide="clock" class="w-4 h-4 text-brand-orange"></i>
+                <span>Ends In:</span>
+                <span id="flash-timer" class="font-bold text-brand-orange text-sm">03:59:59</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6 pt-6">
+              ${productsData.slice(0, 4).map(p => renderProductCard(p)).join('')}
+            </div>
+          </div>
+        </section>
+
+        <!-- CATEGORIES TILES -->
+        <section class="max-w-7xl mx-auto px-3 sm:px-4 pt-8 sm:pt-12">
+          <h2 class="text-lg sm:text-xl font-black text-brand-navy mb-4 sm:mb-6">Explore Top Categories</h2>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 sm:gap-4">
+            ${[
+              { name: 'Electronics', icon: 'laptop', color: 'bg-blue-50 text-blue-600' },
+              { name: 'Fashion', icon: 'shirt', color: 'bg-purple-50 text-purple-600' },
+              { name: 'Home', icon: 'home', color: 'bg-amber-50 text-amber-600' },
+              { name: 'Beauty', icon: 'sparkles', color: 'bg-pink-50 text-pink-600' },
+              { name: 'Sports', icon: 'dumbbell', color: 'bg-emerald-50 text-emerald-600' },
+              { name: 'Watches', icon: 'watch', color: 'bg-indigo-50 text-indigo-600' }
+            ].map(cat => `
+              <div onclick="filterCategory('${cat.name}')" class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition text-center cursor-pointer group">
+                <div class="w-12 h-12 mx-auto rounded-xl ${cat.color} flex items-center justify-center mb-3 group-hover:scale-110 transition">
+                  <i data-lucide="${cat.icon}" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-xs font-bold text-brand-navy">${cat.name}</h3>
+                <span class="text-[10px] text-slate-400">12,400+ items</span>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- FEATURED MARKETPLACE GRID -->
+        <section class="max-w-7xl mx-auto px-3 sm:px-4 pt-8 sm:pt-12">
+          <div class="flex items-center justify-between mb-4 sm:mb-6">
+            <div>
+              <h2 class="text-lg sm:text-xl font-black text-brand-navy">Best Sellers & Recommendations</h2>
+              <p class="text-[11px] sm:text-xs text-slate-500">Highest rated items across international sellers</p>
+            </div>
+            <button onclick="switchView('shop')" class="text-xs font-bold text-brand-blue hover:underline flex items-center gap-1">
+              View All Catalog <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6">
+            ${productsData.map(p => renderProductCard(p)).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    // RENDER PRODUCT CARD COMPONENT
+    function renderProductCard(p) {
+      const isWishlisted = state.wishlist.includes(p.id);
+      return `
+        <div class="bg-white rounded-2xl border border-slate-100 p-3 sm:p-4 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between relative group">
+          
+          <div class="flex justify-between items-start mb-2">
+            <span class="badge-sale text-white text-[9px] sm:text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase tracking-wider">
+              ${p.badge}
+            </span>
+            <button onclick="toggleWishlist('${p.id}')" class="p-1.5 rounded-full bg-slate-50 hover:bg-rose-50 text-slate-400 hover:text-rose-500 transition">
+              <i data-lucide="heart" class="w-4 h-4 ${isWishlisted ? 'fill-rose-500 text-rose-500' : ''}"></i>
+            </button>
+          </div>
+
+          <div class="w-full h-32 sm:h-44 rounded-xl overflow-hidden mb-3 bg-slate-50 cursor-pointer relative" onclick="openProductModal('${p.id}')">
+            <img src="${p.image}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="${p.title}">
+            <div class="absolute inset-0 bg-slate-900/20 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+              <span class="px-3 py-1.5 bg-white/90 backdrop-blur text-brand-navy font-bold text-[11px] rounded-lg shadow-sm">Quick View</span>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider truncate">${p.seller}</div>
+            <h3 class="text-xs font-bold text-brand-navy line-clamp-2 hover:text-brand-blue transition cursor-pointer" onclick="switchView('product-detail', '${p.id}')">
+              ${p.title}
+            </h3>
+          </div>
+
+          <div class="flex items-center space-x-1 my-2">
+            <div class="flex text-amber-400">
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+            </div>
+            <span class="text-xs font-bold text-slate-700">${p.rating}</span>
+            <span class="text-[10px] text-slate-400">(${p.reviews})</span>
+          </div>
+
+          <div class="pt-2 border-t border-slate-100 flex items-center justify-between mt-auto">
+            <div>
+              <div class="text-xs sm:text-sm font-black text-brand-purple">$${p.price.toFixed(2)}</div>
+              <div class="text-[10px] text-slate-400 line-through">$${p.originalPrice.toFixed(2)}</div>
+            </div>
+            <button onclick="addToCart('${p.id}')" class="px-2.5 py-1.5 bg-brand-purple hover:bg-brand-blue text-white rounded-xl text-xs font-bold transition flex items-center gap-1 shadow-sm active:scale-95">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // RENDER SHOP PAGE
+    function renderShopPage() {
+      let filtered = productsData;
+      if (state.activeCategory !== 'All') {
+        filtered = filtered.filter(p => p.category.toLowerCase() === state.activeCategory.toLowerCase());
+      }
+      if (state.searchQuery) {
+        filtered = filtered.filter(p => p.title.toLowerCase().includes(state.searchQuery.toLowerCase()));
+      }
+
+      return `
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 py-4 sm:py-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+            <div>
+              <h1 class="text-xl sm:text-2xl font-black text-brand-navy">Shop Marketplace Catalog</h1>
+              <p class="text-xs text-slate-500">Showing ${filtered.length} verified products</p>
+            </div>
+            <div class="flex items-center space-x-2">
+              <label class="text-xs font-semibold text-slate-600">Category:</label>
+              <select onchange="filterCategory(this.value)" class="bg-white border border-slate-200 text-xs rounded-xl px-3 py-1.5 focus:outline-none">
+                ${['All', 'Electronics', 'Fashion', 'Home', 'Beauty', 'Sports', 'Watches'].map(cat => `
+                  <option value="${cat}" ${state.activeCategory === cat ? 'selected' : ''}>${cat}</option>
+                `).join('')}
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 lg:gap-8">
+            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-100 shadow-sm space-y-6 h-fit">
+              <div>
+                <h3 class="font-bold text-xs uppercase tracking-wider text-slate-400 mb-3">Filter Category</h3>
+                <div class="flex lg:flex-col overflow-x-auto custom-scrollbar gap-1 text-xs font-semibold text-slate-600 pb-1 lg:pb-0">
+                  ${['All', 'Electronics', 'Fashion', 'Home', 'Beauty', 'Sports', 'Watches'].map(cat => `
+                    <button onclick="filterCategory('${cat}')" class="whitespace-nowrap lg:w-full text-left px-3 py-2 rounded-xl transition ${state.activeCategory === cat ? 'bg-brand-lavender text-brand-purple font-bold' : 'hover:bg-slate-50'}">
+                      ${cat}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-3">
+              ${filtered.length === 0 ? `
+                <div class="bg-white rounded-2xl p-12 text-center border border-slate-100">
+                  <i data-lucide="search-x" class="w-12 h-12 mx-auto text-slate-300 mb-3"></i>
+                  <h3 class="font-bold text-lg text-brand-navy">No products found</h3>
+                  <p class="text-xs text-slate-500 mt-1">Try searching for a different keyword or category.</p>
+                  <button onclick="filterCategory('All')" class="mt-4 px-4 py-2 bg-brand-purple text-white rounded-xl text-xs font-bold">Reset Filters</button>
+                </div>
+              ` : `
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-6">
+                  ${filtered.map(p => renderProductCard(p)).join('')}
+                </div>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // RENDER PRODUCT DETAIL PAGE
+    function renderProductDetailPage(productId) {
+      const p = productsData.find(item => item.id === productId) || productsData[0];
+      return `
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 py-4 sm:py-8">
+          <div class="bg-white rounded-3xl p-5 sm:p-8 border border-slate-100 shadow-sm grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="space-y-4">
+              <div class="w-full h-72 sm:h-96 rounded-2xl overflow-hidden bg-slate-50 border border-slate-100">
+                <img src="${p.image}" class="w-full h-full object-cover" alt="${p.title}">
+              </div>
+            </div>
+
+            <div class="space-y-6">
+              <div>
+                <span class="text-xs font-bold text-brand-blue uppercase tracking-wider">${p.category} &bull; ${p.seller}</span>
+                <h1 class="text-xl sm:text-2xl font-black text-brand-navy mt-1">${p.title}</h1>
+                <div class="flex items-center space-x-3 mt-3">
+                  <div class="flex items-center text-amber-400">
+                    <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                    <span class="ml-1 text-sm font-bold text-slate-800">${p.rating}</span>
+                  </div>
+                  <span class="text-xs text-slate-400">| ${p.reviews} Verified Ratings</span>
+                </div>
+              </div>
+
+              <div class="p-4 bg-slate-50 rounded-2xl flex items-center justify-between">
+                <div>
+                  <div class="text-3xl font-black text-brand-purple">$${p.price.toFixed(2)}</div>
+                  <div class="text-xs text-slate-400 line-through">$${p.originalPrice.toFixed(2)}</div>
+                </div>
+                <span class="bg-emerald-50 text-emerald-600 text-xs px-3 py-1 rounded-full font-bold">In Stock & Ready</span>
+              </div>
+
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${p.description}</p>
+
+              <div class="flex flex-col sm:flex-row items-center gap-3 pt-4 border-t border-slate-100">
+                <button onclick="addToCart('${p.id}')" class="w-full sm:flex-1 py-3.5 bg-gradient-promo text-white text-xs sm:text-sm font-bold rounded-xl shadow-lg hover:opacity-95 transition flex items-center justify-center gap-2">
+                  <i data-lucide="shopping-bag" class="w-5 h-5"></i> Add to Cart
+                </button>
+                <button onclick="addToCart('${p.id}'); switchView('checkout');" class="w-full sm:flex-1 py-3.5 bg-brand-orange text-white text-xs sm:text-sm font-bold rounded-xl shadow-lg hover:opacity-95 transition">
+                  Buy Now Instant
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // RENDER CHECKOUT PAGE
+    function renderCheckoutPage() {
+      const rawSubtotal = state.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const discount = state.hasDiscount ? rawSubtotal * 0.2 : 0;
+      const finalTotal = rawSubtotal - discount;
+
+      return `
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 py-4 sm:py-8">
+          <h1 class="text-xl sm:text-2xl font-black text-brand-navy mb-6">Secure Checkout</h1>
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2 space-y-6">
+              <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm space-y-4">
+                <h3 class="font-bold text-brand-navy text-base">1. Shipping Address</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                  <input type="text" placeholder="First Name" value="Jane" class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+                  <input type="text" placeholder="Last Name" value="Doe" class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+                  <input type="text" placeholder="Street Address" value="742 Evergreen Terrace" class="sm:col-span-2 p-3 bg-slate-50 border border-slate-200 rounded-xl">
+                  <input type="text" placeholder="City" value="New York" class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+                  <input type="text" placeholder="Zip Code" value="10001" class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+                </div>
+              </div>
+
+              <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm space-y-4">
+                <h3 class="font-bold text-brand-navy text-base">2. Payment Option</h3>
+                <div class="grid grid-cols-3 gap-3 text-xs font-semibold">
+                  <div class="p-3 border-2 border-brand-purple rounded-xl bg-brand-lavender/30 text-center">Credit Card</div>
+                  <div class="p-3 border border-slate-200 rounded-xl text-center">PayPal</div>
+                  <div class="p-3 border border-slate-200 rounded-xl text-center">Apple Pay</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm space-y-4 h-fit">
+              <h3 class="font-bold text-sm text-brand-navy border-b border-slate-100 pb-3">Order Breakdown</h3>
+              <div class="space-y-2 text-xs">
+                <div class="flex justify-between text-slate-500">
+                  <span>Subtotal</span>
+                  <span>$${rawSubtotal.toFixed(2)}</span>
+                </div>
+                ${state.hasDiscount ? `
+                  <div class="flex justify-between text-brand-green font-bold">
+                    <span>Discount (20% Off)</span>
+                    <span>-$${discount.toFixed(2)}</span>
+                  </div>
+                ` : ''}
+                <div class="flex justify-between text-slate-500">
+                  <span>Shipping</span>
+                  <span class="text-brand-green font-bold">FREE</span>
+                </div>
+                <div class="flex justify-between text-base font-black text-brand-navy border-t border-slate-100 pt-3">
+                  <span>Total Amount</span>
+                  <span>$${finalTotal.toFixed(2)}</span>
+                </div>
+              </div>
+
+              <button onclick="processOrder()" class="w-full py-3.5 bg-brand-green hover:bg-emerald-700 text-white font-bold text-sm rounded-xl shadow-lg transition">
+                Confirm & Complete Payment
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // RENDER CUSTOMER PORTAL
+    function renderCustomerAccountPage() {
+      return `
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 py-4 sm:py-8">
+          <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex items-center space-x-4 mb-8">
+            <div class="w-16 h-16 rounded-full bg-gradient-promo text-white flex items-center justify-center text-2xl font-black shadow-md flex-shrink-0">
+              JD
+            </div>
+            <div>
+              <h1 class="text-xl font-black text-brand-navy">Jane Doe</h1>
+              <p class="text-xs text-slate-400">HUINEX Gold VIP Member &bull; jane.doe@example.com</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm space-y-1 text-xs font-semibold text-slate-600">
+              <button onclick="showTab('orders')" class="w-full text-left px-4 py-2.5 rounded-xl ${state.activeCustomerTab === 'orders' ? 'bg-brand-lavender text-brand-purple font-bold' : 'hover:bg-slate-50'} flex items-center gap-2">
+                <i data-lucide="package" class="w-4 h-4"></i> Recent Orders
+              </button>
+              <button onclick="showTab('wishlist')" class="w-full text-left px-4 py-2.5 rounded-xl ${state.activeCustomerTab === 'wishlist' ? 'bg-brand-lavender text-brand-purple font-bold' : 'hover:bg-slate-50'} flex items-center gap-2">
+                <i data-lucide="heart" class="w-4 h-4"></i> Saved Wishlist
+              </button>
+            </div>
+
+            <div class="md:col-span-3 bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+              ${state.activeCustomerTab === 'orders' ? `
+                <h2 class="text-lg font-bold text-brand-navy mb-4">Order History & Tracking</h2>
+                <div class="border border-slate-100 rounded-xl p-4 space-y-4">
+                  <div class="flex justify-between border-b border-slate-100 pb-3 text-xs">
+                    <div>
+                      <span class="font-bold text-slate-800">Order #HNX-994821</span>
+                      <span class="text-slate-400 ml-2">Placed Oct 24, 2026</span>
+                    </div>
+                    <span class="bg-blue-50 text-brand-blue font-bold px-2.5 py-0.5 rounded-full text-[10px]">In Transit</span>
+                  </div>
+                  <div class="grid grid-cols-4 gap-2 text-center text-[10px]">
+                    <div class="space-y-1">
+                      <div class="w-6 h-6 rounded-full bg-emerald-500 text-white mx-auto flex items-center justify-center font-bold">✓</div>
+                      <span class="font-bold">Ordered</span>
+                    </div>
+                    <div class="space-y-1">
+                      <div class="w-6 h-6 rounded-full bg-emerald-500 text-white mx-auto flex items-center justify-center font-bold">✓</div>
+                      <span class="font-bold">Processed</span>
+                    </div>
+                    <div class="space-y-1">
+                      <div class="w-6 h-6 rounded-full bg-brand-blue text-white mx-auto flex items-center justify-center font-bold">3</div>
+                      <span class="font-bold text-brand-blue">Shipped</span>
+                    </div>
+                    <div class="space-y-1 text-slate-300">
+                      <div class="w-6 h-6 rounded-full bg-slate-100 mx-auto flex items-center justify-center">4</div>
+                      <span>Delivered</span>
+                    </div>
+                  </div>
+                </div>
+              ` : `
+                <h2 class="text-lg font-bold text-brand-navy mb-4">Saved Wishlist Items</h2>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                  ${productsData.filter(p => state.wishlist.includes(p.id)).map(p => renderProductCard(p)).join('')}
+                </div>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // RENDER SELLER DASHBOARD
+    function renderSellerDashboard() {
+      return `
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 py-4 sm:py-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-8">
+            <div>
+              <h1 class="text-2xl font-black text-brand-navy">Seller Merchant Hub</h1>
+              <p class="text-xs text-slate-500">Store: AudioTech Global Official</p>
+            </div>
+            <button onclick="openSellerModal()" class="px-4 py-2.5 bg-brand-purple text-white font-bold rounded-xl text-xs flex items-center gap-2">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i> Add Product Listing
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
+              <div class="text-xs text-slate-400 font-bold uppercase">Net Earnings</div>
+              <div class="text-2xl font-black text-brand-navy mt-1">$14,290.50</div>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
+              <div class="text-xs text-slate-400 font-bold uppercase">Active Products</div>
+              <div class="text-2xl font-black text-brand-navy mt-1">${productsData.length} Items</div>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
+              <div class="text-xs text-slate-400 font-bold uppercase">Pending Orders</div>
+              <div class="text-2xl font-black text-brand-orange mt-1">12 Orders</div>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
+              <div class="text-xs text-slate-400 font-bold uppercase">Rating</div>
+              <div class="text-2xl font-black text-brand-purple mt-1">4.9 / 5.0</div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-6">
+            <h3 class="font-bold text-sm text-brand-navy mb-4">Inventory & Product Catalog</h3>
+            <div class="overflow-x-auto custom-scrollbar">
+              <table class="w-full text-left text-xs text-slate-600 min-w-[500px]">
+                <thead class="bg-slate-50 font-bold text-slate-400 border-b border-slate-100">
+                  <tr>
+                    <th class="p-3">Product</th>
+                    <th class="p-3">Category</th>
+                    <th class="p-3">Price</th>
+                    <th class="p-3">Rating</th>
+                    <th class="p-3">Action</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${productsData.map(p => `
+                    <tr>
+                      <td class="p-3 font-bold text-slate-800">${p.title}</td>
+                      <td class="p-3">${p.category}</td>
+                      <td class="p-3 font-bold text-brand-purple">$${p.price.toFixed(2)}</td>
+                      <td class="p-3">${p.rating}★</td>
+                      <td class="p-3"><button onclick="showToast('Product editing active', 'orange')" class="text-brand-blue hover:underline">Edit</button></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // RENDER ADMIN DASHBOARD
+    function renderAdminDashboard() {
+      return `
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 py-4 sm:py-8">
+          <div class="bg-brand-navy text-white p-6 rounded-3xl mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h1 class="text-2xl font-black">Admin Management Control</h1>
+              <p class="text-xs text-slate-400">Platform Analytics & Global Merchant Supervision</p>
+            </div>
+            <span class="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-3 py-1 rounded-full text-xs font-bold w-fit">
+              System Health: 100% Operational
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+              <div class="text-xs text-slate-400 font-bold">Gross Volume (GMV)</div>
+              <div class="text-3xl font-black text-brand-navy mt-1">$1,480,200.00</div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+              <div class="text-xs text-slate-400 font-bold">Platform Revenue (8%)</div>
+              <div class="text-3xl font-black text-brand-purple mt-1">$118,416.00</div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+              <div class="text-xs text-slate-400 font-bold">Verified Merchants</div>
+              <div class="text-3xl font-black text-brand-blue mt-1">1,240 Sellers</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // RENDER INFO & POLICIES
+    function renderInfoPage() {
+      return `
+        <div class="max-w-4xl mx-auto px-3 sm:px-4 py-8 space-y-8">
+          <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm space-y-4">
+            <h1 class="text-3xl font-black text-brand-navy">About HUINEX SHOP</h1>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              HUINEX SHOP ("Your World. Your Shopping Destination.") is a modern international multi-vendor marketplace connecting buyers with top global sellers. We deliver high quality products, verified ratings, encrypted checkout, and fast shipping.
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    // INTERACTION HELPERS
+    function toggleMobileNav() {
+      document.getElementById('mobileNavDrawer').classList.toggle('hidden');
+    }
+
+    function toggleCartDrawer() {
+      document.getElementById('cartDrawer').classList.toggle('hidden');
+    }
+
+    function openProductModal(productId) {
+      const p = productsData.find(item => item.id === productId);
+      if (!p) return;
+      const content = document.getElementById('modalProductContent');
+      content.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="h-60 sm:h-72 rounded-2xl overflow-hidden bg-slate-50">
+            <img src="${p.image}" class="w-full h-full object-cover">
+          </div>
+          <div class="space-y-4">
+            <span class="text-xs font-bold text-brand-blue uppercase">${p.category}</span>
+            <h2 class="text-lg font-bold text-brand-navy">${p.title}</h2>
+            <div class="text-2xl font-black text-brand-purple">$${p.price.toFixed(2)}</div>
+            <p class="text-xs text-slate-500 leading-relaxed">${p.description}</p>
+            <button onclick="addToCart('${p.id}'); closeProductModal();" class="w-full py-3 bg-brand-purple text-white font-bold rounded-xl text-xs hover:bg-brand-blue transition">
+              Add To Shopping Bag
+            </button>
+          </div>
+        </div>
+      `;
+      document.getElementById('productModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeProductModal() {
+      document.getElementById('productModal').classList.add('hidden');
+    }
+
+    function openSellerModal() {
+      document.getElementById('sellerModal').classList.remove('hidden');
+    }
+
+    function closeSellerModal() {
+      document.getElementById('sellerModal').classList.add('hidden');
+    }
+
+    function handleNewProductSubmit(e) {
+      e.preventDefault();
+      const title = document.getElementById('newProdTitle').value;
+      const category = document.getElementById('newProdCategory').value;
+      const price = parseFloat(document.getElementById('newProdPrice').value);
+      const image = document.getElementById('newProdImage').value || 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600';
+
+      const newProduct = {
+        id: 'hnx-' + (productsData.length + 101),
+        title,
+        category,
+        price,
+        originalPrice: price * 1.3,
+        rating: 5.0,
+        reviews: 1,
+        badge: 'New Item',
+        seller: 'AudioTech Global Official',
+        image,
+        description: 'New product listed by merchant.'
+      };
+
+      productsData.unshift(newProduct);
+      closeSellerModal();
+      showToast('Product successfully published!', 'success');
+      switchView('seller-dashboard');
+    }
+
+    function addToCart(productId) {
+      const product = productsData.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = state.cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty++;
+      } else {
+        state.cart.push({ ...product, qty: 1 });
+      }
+
+      updateCartUI();
+      showToast(`Added "${product.title.substring(0, 20)}..." to cart`, 'success');
+    }
+
+    function updateQty(productId, change) {
+      const item = state.cart.find(i => i.id === productId);
+      if (item) {
+        item.qty += change;
+        if (item.qty <= 0) {
+          state.cart = state.cart.filter(i => i.id !== productId);
+        }
+      }
+      updateCartUI();
+    }
+
+    function applyCoupon() {
+      const val = document.getElementById('couponInput').value.trim();
+      if (val.toUpperCase() === 'HUINEX2026') {
+        state.hasDiscount = true;
+        showToast('Coupon Applied: 20% Discount!', 'orange');
+      } else {
+        showToast('Invalid Coupon Code', 'error');
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = state.cart.reduce((sum, i) => sum + i.qty, 0);
+      const rawSubtotal = state.cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+      const discount = state.hasDiscount ? rawSubtotal * 0.2 : 0;
+      const finalTotal = rawSubtotal - discount;
+
+      document.getElementById('cart-badge').innerText = totalItems;
+      document.getElementById('cart-header-subtotal').innerText = `$${finalTotal.toFixed(2)}`;
+      document.getElementById('drawer-item-count').innerText = `${totalItems} items`;
+      document.getElementById('drawer-subtotal').innerText = `$${rawSubtotal.toFixed(2)}`;
+
+      const discRow = document.getElementById('discount-row');
+      if (state.hasDiscount) {
+        discRow.classList.remove('hidden');
+        document.getElementById('drawer-discount').innerText = `-$${discount.toFixed(2)}`;
+      } else {
+        discRow.classList.add('hidden');
+      }
+
+      document.getElementById('drawer-total').innerText = `$${finalTotal.toFixed(2)}`;
+
+      const container = document.getElementById('cartItemsContainer');
+      if (!container) return;
+
+      if (state.cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 text-slate-400">
+            <i data-lucide="shopping-bag" class="w-12 h-12 mx-auto mb-2 opacity-50"></i>
+            <p class="text-xs">Your shopping bag is empty.</p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = state.cart.map(item => `
+          <div class="flex items-center space-x-3 p-3 bg-slate-50 rounded-2xl border border-slate-100">
+            <img src="${item.image}" class="w-14 h-14 object-cover rounded-xl">
+            <div class="flex-1 min-w-0">
+              <h4 class="text-xs font-bold text-slate-800 truncate">${item.title}</h4>
+              <div class="text-xs font-black text-brand-purple mt-0.5">$${item.price.toFixed(2)}</div>
+              <div class="flex items-center space-x-2 mt-2">
+                <button onclick="updateQty('${item.id}', -1)" class="w-6 h-6 bg-white rounded-lg border border-slate-200 text-xs font-bold hover:bg-slate-100">-</button>
+                <span class="text-xs font-bold px-1">${item.qty}</span>
+                <button onclick="updateQty('${item.id}', 1)" class="w-6 h-6 bg-white rounded-lg border border-slate-200 text-xs font-bold hover:bg-slate-100">+</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      lucide.createIcons();
+    }
+
+    function toggleWishlist(productId) {
+      if (state.wishlist.includes(productId)) {
+        state.wishlist = state.wishlist.filter(id => id !== productId);
+        showToast('Removed from wishlist', 'orange');
+      } else {
+        state.wishlist.push(productId);
+        showToast('Saved to wishlist', 'success');
+      }
+      document.getElementById('wishlist-count').innerText = state.wishlist.length;
+      if (state.currentView === 'home' || state.currentView === 'shop' || state.currentView === 'customer-account') {
+        switchView(state.currentView);
+      }
+    }
+
+    function handleSearch(query) {
+      state.searchQuery = query;
+      if (state.currentView !== 'shop') {
+        switchView('shop');
+      } else {
+        document.getElementById('app-viewport').innerHTML = renderShopPage();
+        lucide.createIcons();
+      }
+    }
+
+    function filterCategory(cat) {
+      state.activeCategory = cat;
+      switchView('shop');
+    }
+
+    function showTab(tab) {
+      state.activeCustomerTab = tab;
+      if (state.currentView === 'customer-account') {
+        switchView('customer-account');
+      }
+    }
+
+    function processOrder() {
+      if (state.cart.length === 0) {
+        showToast('Your cart is empty', 'error');
+        return;
+      }
+      state.cart = [];
+      state.hasDiscount = false;
+      updateCartUI();
+      showToast('Payment Successful! Order #HNX-994822 placed.', 'success');
+      switchView('customer-account');
+    }
+
+    // INITIALIZATION & TIMER
+    window.onload = function() {
+      switchView('home');
+      updateCartUI();
+
+      // Countdown Timer Logic
+      let seconds = 14399;
+      setInterval(() => {
+        seconds--;
+        if (seconds <= 0) seconds = 14399;
+        const hrs = String(Math.floor(seconds / 3600)).padStart(2, '0');
+        const mins = String(Math.floor((seconds % 3600) / 60)).padStart(2, '0');
+        const secs = String(seconds % 60).padStart(2, '0');
+        const el = document.getElementById('flash-timer');
+        if (el) el.innerText = `${hrs}:${mins}:${secs}`;
+      }, 1000);
+    };
+  </script>
+</body>
+</html>
